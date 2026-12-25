@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting the Financial Health of Small Businesses · Tran Thi Kim Hien</title>
+<meta name="description" content="Classification project: predicting the Financial Health Index of 9,094 small businesses in Southern Africa and ranking firms for limited-capacity review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pwrap{max-width:860px;margin:0 auto;padding:0 28px}
+  .back{display:inline-block;font-size:13px;margin:34px 0 26px;text-decoration:none;border-bottom:1px solid var(--ink);color:var(--ink)}
+  .ptitle{font-size:38px;line-height:1.2;font-weight:500;margin-bottom:16px;text-wrap:balance}
+  .lede{font-size:17px;color:var(--ink);font-weight:300;margin-bottom:26px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:22px;font-size:13px}
+  .meta b{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px}
+  .btn.ghost{background:#fff;color:#000;border:1px solid #000}
+  .btn.ghost:hover{background:#000;color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 50px}
+  .kpi{background:var(--band);padding:18px 16px}
+  .kpi .v{font-family:Manrope,sans-serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  article h2{font-size:24px;font-weight:500;margin:50px 0 14px}
+  article p{margin-bottom:14px;font-size:15px}
+  article ul{padding-left:20px;margin-bottom:14px} article li{margin-bottom:6px}
+  figure{margin:22px 0 28px}
+  figure img{width:100%;display:block;border:1px solid var(--line)}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+  th{font-family:Manrope,sans-serif;font-weight:600;text-align:right;border-bottom:2px solid var(--ink);padding:8px 8px;font-size:12.5px;color:var(--ink)}
+  td{text-align:right;border-bottom:1px solid var(--line);padding:7px 8px}
+  th:first-child,td:first-child{text-align:left}
+  tr.sel td{background:#f1ece2;font-weight:500;color:var(--ink)}
+  tr.base td{color:var(--muted);font-style:italic}
+  .cm td.d{background:var(--ink);color:#fff;font-weight:500}
+  .note{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+  .tablewrap{overflow-x:auto}
+  .callout{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:20px 0;font-size:15px;color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .tags span{border:1px solid #cfcfcf;font-size:12.5px;padding:4px 11px}
+  @media (max-width:720px){
+    .ptitle{font-size:28px}
+    .meta,.kpis{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Tran Thi Kim Hien</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li class="hide"><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="pwrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+
+  <h1 class="ptitle">Predicting the Financial Health of Small Businesses in Southern Africa</h1>
+  <p class="lede">Can survey answers predict a small business's financial health, and help a support team with limited staff decide which firms to contact first?</p>
+
+  <div class="meta">
+    <div><b>Course</b>ISSS602 Data Analytics Lab, SMU</div>
+    <div><b>Team</b>Wu Rongrong, Tran Thi Kim Hien, Junghwa Lee</div>
+    <div><b>Tools</b>KNIME Analytics Platform</div>
+    <div><b>Date</b>2026</div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="assets/fhi/Financial_Health_Prediction_Paper.pdf" target="_blank" rel="noopener">Read the full paper (PDF)</a>
+    <a class="btn ghost" href="https://zindi.world/competitions/dataorg-financial-health-prediction-challenge" target="_blank" rel="noopener">Dataset on Zindi</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">9,094</div><div class="l">small businesses in 4 countries</div></div>
+    <div class="kpi"><div class="v">85.4%</div><div class="l">holdout accuracy (selected model)</div></div>
+    <div class="kpi"><div class="v">0.945</div><div class="l">AUC for finding Low-health firms</div></div>
+    <div class="kpi"><div class="v">1.46×</div><div class="l">more Low firms found than random review</div></div>
+  </div>
+
+  <article>
+    <h2>The problem</h2>
+    <p>Turnover alone does not describe financial health. Two businesses with similar revenue can differ in savings, repayment ability and resilience to a loss of income. The data.org Financial Health Prediction Challenge grades each firm <b>Low, Medium or High</b> on a Financial Health Index (FHI) that covers savings and assets, debt and repayment, resilience to shocks, and access to financial services.</p>
+    <p>A support organisation with limited staff needs two things from a model: a predicted grade for each firm, and an <b>ordered list</b> of whom to contact first. We built and evaluated both.</p>
+
+    <h2>Data</h2>
+    <ul>
+      <li>Survey of small businesses in <b>Eswatini, Lesotho, Malawi and Zimbabwe</b>: 9,618 labelled firms (Train.csv) and 2,405 unlabelled firms (Test.csv).</li>
+      <li>36 predictors: owner and business profile, income, expenses and turnover, record keeping, insurance, loans, and use of other financial products.</li>
+      <li>Imbalanced target: 64.9% Low, 30.1% Medium, 5.0% High. A rule that always predicts Low is already 64.9% accurate but finds no Medium or High firm.</li>
+    </ul>
+    <figure>
+      <img src="assets/fhi/fig1.png" alt="Development grade shares by country" loading="lazy">
+      <figcaption>Grade mix differs strongly by country: the Low share ranges from 51.8% in Eswatini to 81.1% in Malawi.</figcaption>
+    </figure>
+
+    <h2>Data preparation</h2>
+    <ul>
+      <li>Standardised "don't know" and "doesn't apply" answers as <i>Unknown</i>, and coded blank answers as <i>Missing</i> instead of guessing a value.</li>
+      <li>Kept answers that mean different things separate, such as <i>current</i>, <i>previous</i> and <i>never used</i> a product.</li>
+      <li>Required complete income, expenses, turnover and business age, and documented the coverage cost by country (5.5% of labelled firms excluded, mostly in Malawi and Zimbabwe).</li>
+      <li>Applied ln(1 + x) to the long-tailed money variables for Logistic Regression.</li>
+    </ul>
+
+    <h2>Approach</h2>
+    <figure>
+      <img src="assets/fhi/fig2.png" alt="Development, holdout assessment and final application workflow" loading="lazy">
+      <figcaption>The model is chosen with stratified 5-fold cross-validation on 7,275 firms, checked once on a 1,819-firm holdout, then refitted to score the unlabelled test file.</figcaption>
+    </figure>
+    <p>We compared an always-Low baseline, three Decision Tree settings, Random Forest, Gradient Boosted Trees and multinomial Logistic Regression. Because High firms are rare, the main selection measure was <b>macro F1</b>, which gives each grade equal weight, supported by recall per grade and the AUC for Low.</p>
+
+    <h2>Model comparison</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Model</th><th>Accuracy %</th><th>Macro F1 %</th><th>Low recall %</th><th>Medium recall %</th><th>High recall %</th><th>Low AUC</th></tr>
+      <tr class="base"><td>Always predict Low</td><td>64.92</td><td>26.24</td><td>100.00</td><td>0.00</td><td>0.00</td><td>—</td></tr>
+      <tr><td>Decision Tree (2)</td><td>83.16</td><td>74.94</td><td>90.37</td><td>71.47</td><td>60.00</td><td>0.861</td></tr>
+      <tr><td>Decision Tree (10)</td><td>85.11</td><td>76.54</td><td>93.52</td><td>72.06</td><td>54.52</td><td>0.928</td></tr>
+      <tr><td>Decision Tree (30)</td><td>84.60</td><td>73.93</td><td>96.15</td><td>66.44</td><td>44.11</td><td>0.910</td></tr>
+      <tr><td>Random Forest</td><td>66.89</td><td>34.41</td><td>99.92</td><td>5.58</td><td>6.85</td><td>0.870</td></tr>
+      <tr><td>Gradient Boosted Trees</td><td>79.92</td><td>61.50</td><td>96.21</td><td>54.60</td><td>20.82</td><td>0.902</td></tr>
+      <tr class="sel"><td>Logistic Regression ★</td><td>86.67</td><td>78.55</td><td>97.10</td><td>68.36</td><td>61.37</td><td>0.945</td></tr>
+    </table>
+    </div>
+    <p class="note">Pooled 5-fold cross-validation, n = 7,275. Tree settings are minimum records per node. ★ Selected model.</p>
+    <figure>
+      <img src="assets/fhi/fig3.png" alt="ROC curve for Logistic Regression, AUC 0.945" loading="lazy">
+      <figcaption>Low-versus-rest ROC curve of the selected Logistic Regression (AUC 0.945).</figcaption>
+    </figure>
+
+    <h2>Results on the holdout</h2>
+    <p>On 1,819 firms the model had never seen, Logistic Regression reached <b>85.43% accuracy</b>, <b>77.71% macro F1</b> and Cohen's kappa 0.678.</p>
+    <div class="tablewrap">
+    <table class="cm">
+      <tr><th>Actual \ Predicted</th><th>Low</th><th>Medium</th><th>High</th><th>Recall</th></tr>
+      <tr><td>Low</td><td class="d">1,146</td><td>35</td><td>0</td><td>97.0%</td></tr>
+      <tr><td>Medium</td><td>182</td><td class="d">355</td><td>10</td><td>64.9%</td></tr>
+      <tr><td>High</td><td>3</td><td>35</td><td class="d">53</td><td>58.2%</td></tr>
+    </table>
+    </div>
+    <p class="note">262 of the 265 errors were between neighbouring grades; the most common error was a Medium firm predicted as Low.</p>
+
+    <h2>Ranking firms for a limited review queue</h2>
+    <p>We sorted holdout firms by their predicted probability of Low health and assumed staff could review only the first 20% (364 firms).</p>
+    <figure>
+      <img src="assets/fhi/fig5.png" alt="Low firms found among 364 reviews: ranked list vs random" loading="lazy">
+      <figcaption>The ranked list found 344 Low firms in 364 reviews (94.5%), against about 236 expected from random selection: a lift of 1.46.</figcaption>
+    </figure>
+
+    <h2>Can fewer questions work as well?</h2>
+    <p>As a supplementary experiment, we ranked predictors by how often they formed the first split in Random Forest trees and refitted Logistic Regression on the top 5, 10 and 15. On a separate validation partition, the <b>top 10 predictors reached 80.55% macro F1, compared with 77.95% using all 36</b>. Insurance, loan and credit-card use, record keeping and country led the ranking. This points to a shorter survey as a candidate for further validation; the main model kept all 36 predictors.</p>
+
+    <h2>Predictions for the unlabelled firms</h2>
+    <p>The final model, refitted on all 9,094 labelled firms, scored 2,262 test firms (94.05% of the file): 1,613 Low, 553 Medium and 96 High. The Low share (71.3%) is above the training share (64.9%), consistent with the model's Medium-to-Low errors on the holdout. Test accuracy cannot be measured because the file has no labels.</p>
+
+    <h2>What I learned</h2>
+    <div class="callout">Accuracy alone was misleading here: a model that predicts almost everyone as Low looks good on accuracy and fails the business. Choosing macro F1, checking recall per grade, and measuring the review queue directly is what made the comparison useful for a real decision.</div>
+    <ul>
+      <li>Imbalanced targets need grade-level metrics, not just accuracy.</li>
+      <li>A simple, explainable model (Logistic Regression) outperformed tree ensembles in this survey setting.</li>
+      <li>Missing answers and country differences can carry information about the survey itself, so they need careful interpretation.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="tags"><span>KNIME</span><span>Data cleaning</span><span>Logistic Regression</span><span>Decision Tree</span><span>Random Forest</span><span>Gradient Boosting</span><span>Cross-validation</span><span>Macro F1 / ROC / AUC</span><span>Feature selection</span><span>Lift analysis</span></div>
+  </article>
+
+  <a class="back" href="index.html#projects" style="margin:56px 0 60px">← All projects</a>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="row">
+      <a href="mailto:hien.au.22@gmail.com">hien.au.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">linkedin.com/in/hienttk</a>
+      <span>Singapore</span>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Tran Thi Kim Hien</div></footer>
+</body>
+</html>

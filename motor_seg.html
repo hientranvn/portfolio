@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor Insurance Customer Segmentation · Tran Thi Kim Hien</title>
+<meta name="description" content="Claim-behaviour segmentation of 85,652 motor insurance policyholders with K-Means, Latent Class Analysis and two-stage clustering, turned into pricing actions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pwrap{max-width:860px;margin:0 auto;padding:0 28px}
+  .back{display:inline-block;font-size:13px;margin:34px 0 26px;text-decoration:none;border-bottom:1px solid var(--ink);color:var(--ink)}
+  .ptitle{font-size:38px;line-height:1.2;font-weight:500;margin-bottom:16px;text-wrap:balance}
+  .lede{font-size:17px;color:var(--ink);font-weight:300;margin-bottom:26px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:22px;font-size:13px}
+  .meta b{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px}
+  .btn.ghost{background:#fff;color:#000;border:1px solid #000}
+  .btn.ghost:hover{background:#000;color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 50px}
+  .kpi{background:var(--band);padding:18px 16px}
+  .kpi .v{font-family:Manrope,sans-serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  article h2{font-size:24px;font-weight:500;margin:50px 0 14px}
+  article p{margin-bottom:14px;font-size:15px}
+  article ul{padding-left:20px;margin-bottom:14px} article li{margin-bottom:6px}
+  figure{margin:22px 0 28px}
+  figure img{width:100%;display:block;border:1px solid var(--line)}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+  th{font-family:Manrope,sans-serif;font-weight:600;text-align:right;border-bottom:2px solid var(--ink);padding:8px 8px;font-size:12.5px;color:var(--ink)}
+  td{text-align:right;border-bottom:1px solid var(--line);padding:7px 8px}
+  th:first-child,td:first-child{text-align:left}
+  tr.sel td{background:#f1ece2;font-weight:500;color:var(--ink)}
+  tr.base td{color:var(--muted);font-style:italic}
+  .cm td.d{background:var(--ink);color:#fff;font-weight:500}
+  .note{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+  .tablewrap{overflow-x:auto}
+  .callout{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:20px 0;font-size:15px;color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  td:last-child{white-space:nowrap}
+  .seg td:nth-child(5){white-space:normal;text-align:left;color:var(--muted)}
+  .seg th:nth-child(5){text-align:left}
+  tr.risk td{background:#f6e7e7}
+  .tags span{border:1px solid #cfcfcf;font-size:12.5px;padding:4px 11px}
+  @media (max-width:720px){
+    .ptitle{font-size:28px}
+    .meta,.kpis{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Tran Thi Kim Hien</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li class="hide"><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="pwrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+
+  <h1 class="ptitle">Segmenting Motor Insurance Policyholders by Claim Behaviour</h1>
+  <p class="lede">Can we group customers by how they claim, so that each group's premium follows the risk it brings?</p>
+
+  <div class="meta">
+    <div><b>Course</b>ISSS602 Data Analytics Lab, SMU</div>
+    <div><b>Type</b>Individual assignment</div>
+    <div><b>Tools</b>KNIME, R (poLCA)</div>
+    <div><b>Date</b>October 2026</div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="assets/motor_seg/Motor_Segmentation_Technical_Report.pdf" target="_blank" rel="noopener">Read the technical report (PDF)</a>
+    <a class="btn ghost" href="assets/motor_seg/Motor_Segmentation_Executive_Summary.pdf" target="_blank" rel="noopener">Executive summary slides (PDF)</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">85,652</div><div class="l">policyholders (fully exposed, 2024)</div></div>
+    <div class="kpi"><div class="v">8</div><div class="l">segments, each with a pricing action</div></div>
+    <div class="kpi"><div class="v">92%</div><div class="l">of claim cost comes from 15% of policies</div></div>
+    <div class="kpi"><div class="v">93%</div><div class="l">agreement between two clustering methods</div></div>
+  </div>
+
+  <article>
+    <h2>The problem</h2>
+    <p>A Spanish motor insurer's Customer Sales and Claims department wants premiums to reflect how customers actually claim. The portfolio as a whole is profitable: it pays out <b>€67.90 in claims for every €100 of premium</b> (loss ratio 67.9%). But that average could hide groups that cost far more than they pay. The goal was to find those groups and give each one a clear pricing action.</p>
+
+    <h2>Data and preparation</h2>
+    <ul>
+      <li>354,140 policy-year records with 47 variables (2022–2024), filtered to <b>85,652 fully exposed 2024 policies</b> as the brief required.</li>
+      <li>Checked data quality: no duplicates, totals reconciled with their components, and 8 issues documented and treated (for example, a licence-age field that contradicted the data dictionary, and policies stored at 0.99999 exposure instead of 1).</li>
+      <li>Built ratio variables that describe behaviour rather than size: claim frequency, loss ratio, and the share of claims by type (glass, third-party property, bodily injury, own damage, theft).</li>
+      <li>Screened for redundant variables with correlation, applied ln(x + 1) to skewed variables, and standardised with z-scores. Nine variables were used for clustering.</li>
+    </ul>
+
+    <h2>Approach: three methods, one answer</h2>
+    <ul>
+      <li><b>K-Means clustering</b> (final model): chose k = 8 with silhouette scores on a sample, then fitted on all 85,652 policies. Tested three random seeds and kept the run that separated every claim type.</li>
+      <li><b>Latent Class Analysis</b> in R (poLCA), called from KNIME: an independent, model-based check. Chose 7 classes with BIC and entropy. <b>93.3%</b> of customers fall in matching groups (Cramér's V = 0.78).</li>
+      <li><b>Two-stage clustering</b> of claimants only: the five claim segments reappeared with every seed, which shows they are stable and not an accident of one starting point.</li>
+    </ul>
+    <figure>
+      <img src="assets/motor_seg/heatmap.jpg" alt="Segment centroids heatmap (z-scores)" loading="lazy">
+      <figcaption>Segment centroids (z-scores, 0 = portfolio average). Each claimant segment stands out on its own claim type; the three no-claim segments differ only in vehicle value and cover.</figcaption>
+    </figure>
+
+    <h2>The eight segments</h2>
+    <div class="tablewrap">
+    <table class="seg">
+      <tr><th>Segment</th><th>Policies</th><th>Share</th><th>Loss ratio</th><th>Who they are</th></tr>
+      <tr class="risk"><td>Severe Bodily Injury</td><td>1,349</td><td>1.6%</td><td>1,618%</td><td>Injury to third parties; 39% of all claim cost</td></tr>
+      <tr><td>High-Cost Own-Damage</td><td>4,386</td><td>5.1%</td><td>255%</td><td>Frequent damage to own car; highest premium (€684)</td></tr>
+      <tr><td>Theft Claimants</td><td>451</td><td>0.5%</td><td>186%</td><td>Vehicle or parts stolen; smallest segment</td></tr>
+      <tr><td>Third-Party Claimants</td><td>7,016</td><td>8.2%</td><td>171%</td><td>Damage to other people's property; largest claimant group</td></tr>
+      <tr><td>Glass Claimants</td><td>3,014</td><td>3.5%</td><td>118%</td><td>About one low-cost glass claim per policy</td></tr>
+      <tr><td>No-Claim Fully Protected</td><td>20,896</td><td>24.4%</td><td>0%</td><td>Comprehensive cover, premium €560</td></tr>
+      <tr><td>No-Claim High-Value Basic</td><td>23,726</td><td>27.7%</td><td>0%</td><td>Expensive cars (€32,256) on basic cover, premium €340</td></tr>
+      <tr><td>No-Claim Economy</td><td>24,814</td><td>29.0%</td><td>0%</td><td>Cheapest cars (€17,001), basic cover, premium €295</td></tr>
+    </table>
+    </div>
+    <p class="note">Loss ratio = claims paid ÷ premium received. Above 100%, the segment costs more than it pays.</p>
+
+    <h2>Where the money goes</h2>
+    <figure>
+      <img src="assets/motor_seg/share.png" alt="Share of policies, premium and claim cost by segment" loading="lazy">
+      <figcaption>The three no-claim segments are 81% of policies and pay 77% of premium, but cause only 0.2% of claim cost. Severe Bodily Injury alone is 1.6% of policies and 39% of cost.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/motor_seg/loss_ratio_pct.png" alt="Loss ratio by claimant segment" loading="lazy">
+      <figcaption>Every claimant segment is above break-even. Severe Bodily Injury pays out €1,618 for every €100 of premium, six times the next segment.</figcaption>
+    </figure>
+
+    <h2>Two pricing insights</h2>
+    <ul>
+      <li><b>The current claims-history rating cannot see the risk.</b> 96.9% of claimants, and even 96.7% of the Severe Bodily Injury segment, are rated "favourable". The segment label adds information the current tariff does not have, so it should sit next to the claims-history score as a renewal rating factor.</li>
+      <li><b>Cover type matters within a claim type.</b> Third-party claimants on basic cover lose money (loss ratio 175–216% across K-Means runs, 186% in LCA), while those on comprehensive cover are close to break-even (75–114%). Price rises should target basic-cover claimants, not the whole group.</li>
+    </ul>
+
+    <h2>Recommendations</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Priority</th><th style="text-align:left">Segment</th><th style="text-align:left">Pricing action</th></tr>
+      <tr><td>1</td><td style="text-align:left">Severe Bodily Injury</td><td style="text-align:left;white-space:normal">Largest renewal surcharge on the liability premium; specialist claims team</td></tr>
+      <tr><td>2</td><td style="text-align:left">High-Cost Own-Damage</td><td style="text-align:left;white-space:normal">Raise the own-damage premium in line with claim frequency</td></tr>
+      <tr><td>3</td><td style="text-align:left">Third-Party Claimants</td><td style="text-align:left;white-space:normal">Raise the liability premium, mainly on basic cover</td></tr>
+      <tr><td>4</td><td style="text-align:left">Glass Claimants</td><td style="text-align:left;white-space:normal">Modest surcharge to reach break-even</td></tr>
+      <tr><td>5</td><td style="text-align:left">Theft Claimants</td><td style="text-align:left;white-space:normal">Underwriting checks first; review price once more years confirm the segment</td></tr>
+      <tr><td>6</td><td style="text-align:left">No-Claim segments</td><td style="text-align:left;white-space:normal">Reward, not surcharge: renewal and multi-year discounts, fast online renewal</td></tr>
+    </table>
+    </div>
+    <p class="note">Every price change should be piloted and reviewed against the following year's claims before roll-out.</p>
+
+    <h2>What I learned</h2>
+    <div class="callout">A weak silhouette score does not mean a useless segmentation. What made these segments trustworthy was checking them three ways: a second method (LCA), several random seeds, and a claimant-only re-run, then judging each segment by whether it leads to a clear business action.</div>
+    <ul>
+      <li>K-Means results depend on the starting point: the highest silhouette was not the most useful solution, because only one seed separated every claim type.</li>
+      <li>Zero-heavy insurance data needs ratio variables and log transforms before distance-based clustering works.</li>
+      <li>Presenting results as money ("€1,618 paid for every €100") lands better with managers than a ratio of 16.18.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="tags"><span>KNIME</span><span>R (poLCA)</span><span>K-Means</span><span>Latent Class Analysis</span><span>Two-stage clustering</span><span>Silhouette analysis</span><span>Feature engineering</span><span>Insurance pricing</span><span>Executive presentation</span></div>
+  </article>
+
+  <a class="back" href="index.html#projects" style="margin:56px 0 60px">← All projects</a>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="row">
+      <a href="mailto:hien.au.22@gmail.com">hien.au.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">linkedin.com/in/hienttk</a>
+      <span>Singapore</span>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Tran Thi Kim Hien</div></footer>
+</body>
+</html>

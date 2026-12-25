@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative AI Insurance Claim Processing System · Tran Thi Kim Hien</title>
+<meta name="description" content="A working health-insurance claim prototype: Gemini reads claim documents, a rules engine approves simple claims, officers review the rest, and a dashboard tracks the results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pwrap{max-width:860px;margin:0 auto;padding:0 28px}
+  .back{display:inline-block;font-size:13px;margin:34px 0 26px;text-decoration:none;border-bottom:1px solid var(--ink);color:var(--ink)}
+  .ptitle{font-size:38px;line-height:1.2;font-weight:500;margin-bottom:16px;text-wrap:balance}
+  .lede{font-size:17px;color:var(--ink);font-weight:300;margin-bottom:26px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:22px;font-size:13px}
+  .meta b{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .btn.ghost{background:#fff;color:#000;border:1px solid #000}
+  .btn.ghost:hover{background:#000;color:#fff}
+  .demo-note{font-size:12.5px;color:var(--muted);margin-bottom:46px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 50px}
+  .kpi{background:var(--band);padding:18px 16px}
+  .kpi .v{font-family:Manrope,sans-serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  article h2{font-size:24px;font-weight:500;margin:50px 0 14px}
+  article p{margin-bottom:14px;font-size:15px}
+  article ul,article ol{padding-left:20px;margin-bottom:14px} article li{margin-bottom:6px}
+  figure{margin:22px 0 28px}
+  figure img{width:100%;display:block;border:1px solid var(--line)}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+  .steps div{background:var(--band);padding:14px 12px;font-size:13px;line-height:1.45}
+  .steps b{display:block;font-family:Manrope,sans-serif;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:4px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0 6px}
+  th{font-family:Manrope,sans-serif;font-weight:600;text-align:left;border-bottom:2px solid var(--ink);padding:8px 8px;font-size:12.5px;color:var(--ink)}
+  td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+  .tablewrap{overflow-x:auto}
+  .note{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+  .callout{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:20px 0;font-size:15px;color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .tags span{border:1px solid #cfcfcf;font-size:12.5px;padding:4px 11px}
+  @media (max-width:720px){
+    .ptitle{font-size:28px}
+    .meta,.kpis,.steps{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Tran Thi Kim Hien</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li class="hide"><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="pwrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+
+  <h1 class="ptitle">Generative AI Insurance Claim Processing System</h1>
+  <p class="lede">Can a customer submit a health insurance claim in a few minutes, with AI reading the documents, while simple claims are approved at once and only the doubtful ones reach a person?</p>
+
+  <div class="meta">
+    <div><b>Type</b>Personal project, working prototype</div>
+    <div><b>Role</b>Design, build and test (solo)</div>
+    <div><b>Tools</b>Python, Streamlit, Gemini API, SQLite</div>
+    <div><b>Date</b>December 2026</div>
+  </div>
+
+  <div class="actions">
+    <!-- DEMO_URL: change here if the app URL changes -->
+    <a class="btn" href="https://ai-claim-system-hientranvn.streamlit.app/" target="_blank" rel="noopener">Try the live demo</a>
+    <a class="btn ghost" href="https://github.com/hientranvn/ai-claim-system" target="_blank" rel="noopener">View code on GitHub</a>
+  </div>
+  <p class="demo-note">Demo with made-up data only. Sign up with any e-mail: the one-time code is shown on screen. If the app has been asleep, click "Wake up" and wait about 30 seconds.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">3</div><div class="l">connected apps: customer, claim officer, dashboard</div></div>
+    <div class="kpi"><div class="v">5</div><div class="l">steps for the customer, from claim type to decision</div></div>
+    <div class="kpi"><div class="v">11</div><div class="l">automatic checks before a claim is approved</div></div>
+    <div class="kpi"><div class="v">20 / 20</div><div class="l">test cases routed to the expected decision</div></div>
+  </div>
+
+  <article>
+    <h2>The problem</h2>
+    <p>Health insurance claims arrive as photos and PDFs: invoices, prescriptions, medical certificates. Someone has to type the details into a system and check them, even for a small clinic visit. Customers wait, officers spend their time on simple cases, and managers cannot easily see where claims get stuck.</p>
+    <p>I wanted to see how far a small, explainable system could go: let generative AI do the reading, let clear rules decide the simple cases, and give people the cases that need judgement.</p>
+
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1. Customer</b>Logs in with a one-time code, picks the claim type and uploads the documents.</div>
+      <div><b>2. AI reads</b>Gemini reads all files and fills in a structured claim form. The customer checks and confirms it.</div>
+      <div><b>3. Rules engine</b>Runs 11 checks. A clean claim up to SGD 500 is approved at once; anything else goes to an officer, with the reasons.</div>
+      <div><b>4. Officer and manager</b>The officer sees the reasons next to the original documents and decides. The dashboard tracks the results.</div>
+    </div>
+    <p class="note">All three apps share one SQLite database. The claim data, the uploaded files and every status change are stored, so each decision can be traced.</p>
+
+    <h2>Customer: a guided, five-step claim</h2>
+    <figure>
+      <img src="assets/claim/step1_claim_type.jpg" alt="Step 1: choose the claim type" loading="lazy">
+      <figcaption>The customer starts by choosing what the claim is for. Each type has its own list of required documents.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/claim/step2_ai_read.jpg" alt="Step 2: upload documents and let the AI read them" loading="lazy">
+      <figcaption>After upload, the AI summarises what it read, and the checklist shows which documents have been received and which are missing.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/claim/step4_review.jpg" alt="Step 4: review with a pre-check warning" loading="lazy">
+      <figcaption>Before submitting, the customer sees the same problems the rules engine would find, in plain words and with a way to fix them. Here, a vitamin on the bill is not on the prescription.</figcaption>
+    </figure>
+
+    <h2>Rules engine: what it checks</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Area</th><th>Checks</th></tr>
+      <tr><td>Completeness</td><td>Required fields filled in; an invoice is among the documents</td></tr>
+      <tr><td>Consistency</td><td>Same patient name on every document; document dates inside the treatment period; discharge not before admission</td></tr>
+      <tr><td>Amounts</td><td>Invoice lines add up to the total; the customer did not change the total the AI read; amount within the SGD 500 auto-approval limit</td></tr>
+      <tr><td>Medicines</td><td>Every medicine charged appears on an uploaded prescription</td></tr>
+      <tr><td>Duplicates</td><td>The same claim has not been submitted before</td></tr>
+    </table>
+    </div>
+    <p class="note">The rules are plain code, not AI. Every decision comes with a reason a person can read and check.</p>
+
+    <h2>Claim officer: decide with the evidence in one place</h2>
+    <figure>
+      <img src="assets/claim/officer.jpg" alt="Claim officer workbench" loading="lazy">
+      <figcaption>The officer sees only the claims the rules engine could not approve, the reasons, the AI summary and the original documents, then approves or rejects with a note.</figcaption>
+    </figure>
+
+    <h2>Dashboard: what managers need to see</h2>
+    <figure>
+      <img src="assets/claim/dashboard.jpg" alt="Claims dashboard" loading="lazy">
+      <figcaption>Claim amount over days with a 7-day average, average claim by client, amount by claim type, weekly auto-approval rate and top hospitals. Filters by period, claim type and client; the current view can be downloaded as CSV.</figcaption>
+    </figure>
+
+    <h2>Design choices</h2>
+    <ul>
+      <li><b>AI suggests, the customer confirms.</b> The AI only pre-fills the form. If the customer changes the total the AI read, the claim goes to an officer.</li>
+      <li><b>Explainable decisions.</b> Approval comes from written rules, so every decision has a clear reason.</li>
+      <li><b>Reliable AI calls.</b> When the Gemini model is busy or retired, the app retries and then switches to a backup model.</li>
+      <li><b>Privacy by default.</b> Login uses one-time codes; only a hashed version of each code is stored, codes expire, and attempts are limited.</li>
+      <li><b>Safe to share online.</b> The API key is kept in the hosting platform's secret store, and daily and per-visitor limits protect it.</li>
+    </ul>
+
+    <h2>Testing</h2>
+    <p>I created 20 sets of sample documents (clinic visits, dental, hospital stays, surgery and edge cases such as a name mismatch, a missing prescription or a vitamin that was not prescribed), each with the expected decision. With the documents read correctly, the rules engine routed all 20 as expected: 8 approved automatically and 12 sent to an officer.</p>
+
+    <h2>What I learned</h2>
+    <div class="callout">Generative AI is good at reading messy documents, but the decision should stay with clear rules and people. Splitting the work this way made the system both fast and easy to explain.</div>
+    <ul>
+      <li>Ask the AI for a fixed structure (a validated schema), not free text, so the rest of the system can trust the format.</li>
+      <li>Showing customers the problems before they submit is cheaper than sending the claim back later.</li>
+      <li>Hosted AI models change and get busy; retries and a backup model are part of the design, not an afterthought.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>Document extraction</span><span>Pydantic</span><span>SQLite</span><span>Rules engine</span><span>Altair</span><span>UX design</span><span>Testing</span><span>Deployment (Streamlit Cloud)</span></div>
+  </article>
+
+  <a class="back" href="index.html#projects" style="margin:56px 0 60px">← All projects</a>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="row">
+      <a href="mailto:hien.au.22@gmail.com">hien.au.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">linkedin.com/in/hienttk</a>
+      <span>Singapore</span>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Tran Thi Kim Hien</div></footer>
+</body>
+</html>

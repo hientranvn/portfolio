@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor Insurance Portfolio Risk Analysis · Tran Thi Kim Hien</title>
+<meta name="description" content="Exploratory and confirmatory analysis of 168,083 motor insurance policies: which drivers, regions and vehicles cause underwriting losses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pwrap{max-width:860px;margin:0 auto;padding:0 28px}
+  .back{display:inline-block;font-size:13px;margin:34px 0 26px;text-decoration:none;border-bottom:1px solid var(--ink);color:var(--ink)}
+  .ptitle{font-size:38px;line-height:1.2;font-weight:500;margin-bottom:16px;text-wrap:balance}
+  .lede{font-size:17px;color:var(--ink);font-weight:300;margin-bottom:26px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:22px;font-size:13px}
+  .meta b{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px}
+  .btn.ghost{background:#fff;color:#000;border:1px solid #000}
+  .btn.ghost:hover{background:#000;color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 50px}
+  .kpi{background:var(--band);padding:18px 16px}
+  .kpi .v{font-family:Manrope,sans-serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  article h2{font-size:24px;font-weight:500;margin:50px 0 14px}
+  article p{margin-bottom:14px;font-size:15px}
+  article ul{padding-left:20px;margin-bottom:14px} article li{margin-bottom:6px}
+  figure{margin:22px 0 28px}
+  figure img{width:100%;display:block;border:1px solid var(--line)}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+  th{font-family:Manrope,sans-serif;font-weight:600;text-align:right;border-bottom:2px solid var(--ink);padding:8px 8px;font-size:12.5px;color:var(--ink)}
+  td{text-align:right;border-bottom:1px solid var(--line);padding:7px 8px}
+  th:first-child,td:first-child{text-align:left}
+  tr.sel td{background:#f1ece2;font-weight:500;color:var(--ink)}
+  tr.base td{color:var(--muted);font-style:italic}
+  .cm td.d{background:var(--ink);color:#fff;font-weight:500}
+  .note{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+  .tablewrap{overflow-x:auto}
+  .callout{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:20px 0;font-size:15px;color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  td:last-child{white-space:nowrap}
+  .tags span{border:1px solid #cfcfcf;font-size:12.5px;padding:4px 11px}
+  @media (max-width:720px){
+    .ptitle{font-size:28px}
+    .meta,.kpis{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Tran Thi Kim Hien</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li class="hide"><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="pwrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+
+  <h1 class="ptitle">Motor Insurance Portfolio Risk Analysis</h1>
+  <p class="lede">Which drivers, regions and vehicles make a motor insurance portfolio lose money, and are the differences statistically real?</p>
+
+  <div class="meta">
+    <div><b>Course</b>ISSS602 Data Analytics Lab, SMU</div>
+    <div><b>Type</b>Individual assignment</div>
+    <div><b>Tools</b>KNIME Analytics Platform</div>
+    <div><b>Date</b>September 2026</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">168,083</div><div class="l">policies analysed (FY2024)</div></div>
+    <div class="kpi"><div class="v">9.7%</div><div class="l">of policies cause all underwriting losses</div></div>
+    <div class="kpi"><div class="v">2.8×</div><div class="l">higher claim cost for penalised drivers</div></div>
+    <div class="kpi"><div class="v">5</div><div class="l">hypothesis tests, all significant (p &lt; 0.001)</div></div>
+  </div>
+
+  <article>
+    <h2>The problem</h2>
+    <p>A Spanish motor insurer wants to know where its losses come from. The <b>loss ratio</b> (claims cost ÷ premium) shows whether a policy makes money: below 100% it is profitable, above 100% the insurer pays out more than it collects. I analysed one year of policies to find which customer groups drive the losses and to test whether the differences are statistically significant before recommending pricing changes.</p>
+
+    <h2>Data preparation</h2>
+    <ul>
+      <li>Converted data types (ID to text; vehicle age, licence age and vehicle value to numbers).</li>
+      <li>Removed policies with zero premium, where the loss ratio cannot be calculated, and one extreme outlier that distorted the averages.</li>
+      <li>Filled missing vehicle values and grouped continuous variables (vehicle age, driver age) into bands.</li>
+      <li>Created a <b>risk tier</b> for every policy from its loss ratio: Zero Loss, Profitable (≤ 100%), High Loss (100–500%) and Severe Loss (&gt; 500%). This handles the fact that 87% of policies have no claim at all.</li>
+    </ul>
+    <figure>
+      <img src="assets/motor_eda/chart_tiers.png" alt="Policies by loss-ratio tier" loading="lazy">
+      <figcaption>87.4% of policies make no claim. The High and Severe Loss tiers together hold 9.7% of policies (16,299) and produce all of the underwriting losses.</figcaption>
+    </figure>
+
+    <h2>Exploratory analysis: where do losses come from?</h2>
+    <figure>
+      <img src="assets/motor_eda/chart_drivers.png" alt="Share of unprofitable policies by driver score, region and vehicle age" loading="lazy">
+      <figcaption>Share of unprofitable policies (High + Severe Loss) by driver claims-history score, region and vehicle age.</figcaption>
+    </figure>
+    <ul>
+      <li><b>Driver history matters most.</b> Penalised drivers (score B) are unprofitable 17.7% of the time, against 9.6% for drivers with a favourable record (G). Their severe-loss rate is 1.6 times higher (4.74% vs 2.89%).</li>
+      <li><b>Region.</b> Inland areas have the highest share of unprofitable policies (10.1%), while islands have the highest severe-loss rate (3.23%).</li>
+      <li><b>Vehicle age.</b> New cars (0–3 years) have the lowest no-claim rate (81.4%) and the highest unprofitable share (12.1%). Severe losses stay at about 3% for every vehicle age, so extreme claims do not depend on how old the car is.</li>
+      <li><b>Combined view.</b> Penalised drivers are concentrated inland, so a pricing matrix of location × driver history fits the risk better than one flat national penalty.</li>
+    </ul>
+
+    <h2>Confirmatory analysis: are the differences real?</h2>
+    <p>I tested each finding with a hypothesis test before turning it into a recommendation.</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Question</th><th>Test</th><th>Result</th></tr>
+      <tr><td>Does loss risk depend on region?</td><td>Chi-square (df 6)</td><td>χ² = 122.4, p &lt; 0.001</td></tr>
+      <tr><td>Does loss risk depend on driver score?</td><td>Chi-square (df 6)</td><td>χ² = 298.4, p &lt; 0.001</td></tr>
+      <tr><td>Does loss risk depend on vehicle age?</td><td>Chi-square (df 9)</td><td>χ² = 118.7, p &lt; 0.001</td></tr>
+      <tr><td>Do penalised drivers cost more per policy than favourable drivers?</td><td>Levene's test, then Welch's t-test</td><td>t = 6.73, p &lt; 0.001</td></tr>
+      <tr><td>Does claim frequency differ across driver scores?</td><td>One-way ANOVA</td><td>p &lt; 0.001</td></tr>
+    </table>
+    </div>
+    <p class="note">Levene's test showed unequal variances (F = 132.0), so Welch's t-test was used instead of the standard t-test.</p>
+    <figure>
+      <img src="assets/motor_eda/chart_severity.png" alt="Mean incurred claim cost: Group B vs Group G" loading="lazy" style="max-width:560px">
+      <figcaption>Penalised drivers claim more often <i>and</i> cost 2.8 times more per policy: a double risk.</figcaption>
+    </figure>
+
+    <h2>Recommendations</h2>
+    <ol style="padding-left:20px;margin-bottom:14px">
+      <li style="margin-bottom:6px"><b>Reprice penalised drivers (Group B):</b> higher renewal premiums and compulsory collision deductibles, because they have both higher claim frequency and higher claim cost.</li>
+      <li style="margin-bottom:6px"><b>Regional rating:</b> a base-rate surcharge for inland policies, and deductibles designed for severe claims on the islands.</li>
+      <li style="margin-bottom:6px"><b>New vehicles (0–3 years):</b> higher comprehensive premiums to cover expensive repairs, with voluntary deductible discounts for safe drivers.</li>
+      <li style="margin-bottom:6px"><b>Protect the core:</b> drivers with a favourable record are 97% of the portfolio; keep them with multi-year renewal and loyalty rewards instead of across-the-board price rises.</li>
+    </ol>
+
+    <h2>What I learned</h2>
+    <div class="callout">An insurance portfolio is mostly zeros: averages hide the small group that drives the losses. Turning the loss ratio into risk tiers, then confirming every pattern with the right test, is what made the recommendations defensible.</div>
+    <ul>
+      <li>Choosing the test to fit the data: chi-square for categories, Welch's t-test when variances differ, ANOVA for more than two groups.</li>
+      <li>Statistical significance is easy with 168,000 rows, so the size of the difference (17.7% vs 9.6%, 603 vs 215) is what matters for the business.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="tags"><span>KNIME</span><span>Data cleaning</span><span>Feature engineering</span><span>Exploratory data analysis</span><span>Chi-square test</span><span>Welch's t-test</span><span>ANOVA</span><span>Insurance analytics</span><span>Data visualisation</span></div>
+  </article>
+
+  <a class="back" href="index.html#projects" style="margin:56px 0 60px">← All projects</a>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="row">
+      <a href="mailto:hien.au.22@gmail.com">hien.au.22@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">linkedin.com/in/hienttk</a>
+      <span>Singapore</span>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Tran Thi Kim Hien</div></footer>
+</body>
+</html>
