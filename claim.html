@@ -22,7 +22,7 @@
   .demo-note{font-size:12.5px;color:var(--muted);margin-bottom:46px}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 50px}
   .kpi{background:var(--band);padding:18px 16px}
-  .kpi .v{font-family:Manrope,sans-serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+  .kpi .v{font-family:Manrope,sans-serif;font-size:24px;font-weight:600;color:var(--ink);line-height:1.1}
   .kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
   article h2{font-size:24px;font-weight:500;margin:50px 0 14px}
   article p{margin-bottom:14px;font-size:15px}
@@ -68,8 +68,8 @@
   <p class="lede">Can a customer submit a health insurance claim in a few minutes, with AI reading the documents, while simple claims are approved at once and only the doubtful ones reach a person?</p>
 
   <div class="meta">
-    <div><b>Type</b>Personal project, working prototype</div>
-    <div><b>Role</b>Design, build and test (solo)</div>
+    <div><b>Type</b>Personal project</div>
+    <div><b>Role</b>Sole designer and developer</div>
     <div><b>Tools</b>Python, Streamlit, Gemini API, SQLite</div>
     <div><b>Date</b>December 2026</div>
   </div>
@@ -82,10 +82,10 @@
   <p class="demo-note">Demo with made-up data only. Sign up with any e-mail: the one-time code is shown on screen. If the app has been asleep, click "Wake up" and wait about 30 seconds.</p>
 
   <div class="kpis">
-    <div class="kpi"><div class="v">3</div><div class="l">connected apps: customer, claim officer, dashboard</div></div>
-    <div class="kpi"><div class="v">5</div><div class="l">steps for the customer, from claim type to decision</div></div>
-    <div class="kpi"><div class="v">11</div><div class="l">automatic checks before a claim is approved</div></div>
-    <div class="kpi"><div class="v">20 / 20</div><div class="l">test cases routed to the expected decision</div></div>
+    <div class="kpi"><div class="v">Seconds</div><div class="l">to decide a simple claim</div></div>
+    <div class="kpi"><div class="v">AI</div><div class="l">reads the documents and fills the claim form</div></div>
+    <div class="kpi"><div class="v">Only exceptions</div><div class="l">reach a claim officer, with the reasons</div></div>
+    <div class="kpi"><div class="v">Live</div><div class="l">open to try online</div></div>
   </div>
 
   <article>
@@ -93,11 +93,21 @@
     <p>Health insurance claims arrive as photos and PDFs: invoices, prescriptions, medical certificates. Someone has to type the details into a system and check them, even for a small clinic visit. Customers wait, officers spend their time on simple cases, and managers cannot easily see where claims get stuck.</p>
     <p>I wanted to see how far a small, explainable system could go: let generative AI do the reading, let clear rules decide the simple cases, and give people the cases that need judgement.</p>
 
+    <h2>What I did</h2>
+    <p>I did every part of this project myself:</p>
+    <ul>
+      <li><b>Idea and scope:</b> chose the problem and decided what the first version should and should not do.</li>
+      <li><b>User experience:</b> designed the five-step customer flow, the officer workbench and the dashboard, and simplified them after testing.</li>
+      <li><b>Build:</b> wrote the Python code for the three apps, the AI document reading, the rules engine, the login with one-time codes and the database.</li>
+      <li><b>Testing:</b> created sample claims for common cases and tricky ones, each with the expected decision, and checked the system against them.</li>
+      <li><b>Deployment:</b> published the app on Streamlit Community Cloud with the API key in a secret store and usage limits.</li>
+    </ul>
+
     <h2>How it works</h2>
     <div class="steps">
       <div><b>1. Customer</b>Logs in with a one-time code, picks the claim type and uploads the documents.</div>
       <div><b>2. AI reads</b>Gemini reads all files and fills in a structured claim form. The customer checks and confirms it.</div>
-      <div><b>3. Rules engine</b>Runs 11 checks. A clean claim up to SGD 500 is approved at once; anything else goes to an officer, with the reasons.</div>
+      <div><b>3. Rules engine</b>Runs automatic checks. A clean claim up to SGD 500 is approved at once; anything else goes to an officer, with the reasons.</div>
       <div><b>4. Officer and manager</b>The officer sees the reasons next to the original documents and decides. The dashboard tracks the results.</div>
     </div>
     <p class="note">All three apps share one SQLite database. The claim data, the uploaded files and every status change are stored, so each decision can be traced.</p>
@@ -151,7 +161,7 @@
     </ul>
 
     <h2>Testing</h2>
-    <p>I created 20 sets of sample documents (clinic visits, dental, hospital stays, surgery and edge cases such as a name mismatch, a missing prescription or a vitamin that was not prescribed), each with the expected decision. With the documents read correctly, the rules engine routed all 20 as expected: 8 approved automatically and 12 sent to an officer.</p>
+    <p>I created sets of sample documents for clinic visits, dental, hospital stays and surgery, plus tricky cases such as a name mismatch, a missing prescription or a vitamin that was not prescribed. Each set has the expected decision, and the rules engine routed every one as expected: clean claims approved at once, the others sent to an officer with the right reason.</p>
 
     <h2>What I learned</h2>
     <div class="callout">Generative AI is good at reading messy documents, but the decision should stay with clear rules and people. Splitting the work this way made the system both fast and easy to explain.</div>

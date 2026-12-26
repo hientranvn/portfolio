@@ -17,6 +17,7 @@
     <a class="brand" href="#home">Tran Thi Kim Hien</a>
     <ul>
       <li><a href="#home">Home</a></li>
+      <li class="hide"><a href="#featured">Featured</a></li>
       <li><a href="#projects">Projects</a></li>
       <li class="hide"><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -32,22 +33,60 @@
       <span class="ph">TTKH</span>
     </div>
     <div>
-      <h1>Data &amp; Analytics Professional and Master's Student specialising in Data Science and Analytics</h1>
+      <h1>I turn raw data into business decisions, and use AI to automate the work in between.</h1>
       <div class="name">Tran Thi Kim Hien</div>
-      <p class="seeking">Open to Data &amp; Analytics internships in Singapore in 2027</p>
+      <p class="seeking">Experience in banking, consumer finance and corporate finance reporting · Master's at SMU · open to internships in Singapore in 2027</p>
       <div class="cta">
         <a class="btn" href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">Let's Connect!</a>
         <a class="btn ghost" href="assets/Tran_Thi_Kim_Hien_CV.pdf" target="_blank" rel="noopener">Download CV</a>
       </div>
+      <p class="hero-feat">Latest: <a href="#featured">a Generative AI claim processing system I designed, built and deployed on my own →</a></p>
     </div>
   </div>
 
-  <section id="experience" style="padding-top:0">
+
+</main>
+
+<section class="featured" id="featured">
+  <div class="wrap">
+    <div class="feat-label">Featured project</div>
+    <div class="feat">
+      <div>
+        <a class="feat-img" href="claim.html"><img src="assets/claim/featured.jpg" alt="Claims dashboard of the Generative AI claim processing system"></a>
+        <div class="feat-stats">
+          <div><b>Seconds</b>to decide a simple claim</div>
+          <div><b>AI</b>reads the documents and fills the form</div>
+          <div><b>Only exceptions</b>reach a claim officer</div>
+          <div><b>Live</b>open to try online</div>
+        </div>
+      </div>
+      <div class="feat-text">
+        <h2>Generative AI Insurance Claim Processing System</h2>
+        <p class="feat-lede">Simple claims approved in seconds; claim officers only see the cases that need judgement. A working health-insurance claim system, live online.</p>
+        <ul class="feat-list">
+          <li><b>Faster for customers:</b> they upload photos or PDFs, and Generative AI reads them and fills in the claim form.</li>
+          <li><b>Less manual work for the insurer:</b> clean claims are approved automatically; the rest reach an officer with the reasons and the documents side by side.</li>
+          <li><b>Clear view for managers:</b> a dashboard of claim amounts, top clients and hospitals, and how much is automated.</li>
+          <li><b>Built end to end on my own:</b> design, Python code, database and deployment.</li>
+        </ul>
+        <div class="feat-tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>SQLite</span><span>Pydantic</span></div>
+        <div class="cta">
+          <a class="btn red" href="https://ai-claim-system-hientranvn.streamlit.app/" target="_blank" rel="noopener">Try the live demo</a>
+          <a class="btn ghost" href="claim.html">Case study</a>
+          <a class="btn ghost" href="https://github.com/hientranvn/ai-claim-system" target="_blank" rel="noopener">View code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="experience">
     <h2>Experience</h2>
     <div class="grid">
-      <div class="item"><div class="mark"><img class="logo havas" src="assets/logos/havas.svg" alt="Havas logo"></div><b>Senior Analytics Engineer,</b><br>Havas, Vietnam<div class="d">Power BI &amp; BI Solutions</div><div class="dt">Jan 2025 – Aug 2026</div></div>
-      <div class="item"><div class="mark"><img class="logo tcb" src="assets/logos/techcombank.svg" alt="Techcombank logo"></div><b>Senior Business Intelligence Analyst,</b><br>Techcombank, Vietnam<div class="d">Business Finance</div><div class="dt">May 2023 – Oct 2024</div></div>
-      <div class="item"><div class="mark"><img class="logo hc" src="assets/logos/homecredit.png" alt="Home Credit logo"></div><b>Customer Experience Analyst,</b><br>Home Credit Vietnam<div class="d">Consumer Finance</div><div class="dt">Nov 2021 – Apr 2023</div></div>
+      <div class="item"><div class="mark"><img class="logo havas" src="assets/logos/havas.svg" alt="Havas logo"></div><b>Senior Analytics Engineer,</b><br>Havas, Vietnam<div class="d">APAC Finance Reporting</div><div class="dt">Jan 2025 – Aug 2026</div><ul class="hl"><li>Power BI and Tableau dashboards for the APAC Finance team: billing, receivables, payables, timesheets</li><li>Automated about 60% of the team's manual reporting</li><li>ETL pipelines in Azure Data Factory and a data warehouse in SQL Server and Snowflake</li></ul></div>
+      <div class="item"><div class="mark"><img class="logo tcb" src="assets/logos/techcombank.svg" alt="Techcombank logo"></div><b>Senior Business Intelligence Analyst,</b><br>Techcombank, Vietnam<div class="d">Business Finance</div><div class="dt">May 2023 – Oct 2024</div><ul class="hl"><li>Power BI dashboards for loan products, customer acquisition, FX trading and sales incentives</li><li>Turned dashboard insights into recommendations for business teams</li><li>Financial models for promotion campaigns; planning, forecasting and budgeting</li></ul></div>
+      <div class="item"><div class="mark"><img class="logo hc" src="assets/logos/homecredit.png" alt="Home Credit logo"></div><b>Customer Experience Analyst,</b><br>Home Credit Vietnam<div class="d">Consumer Finance</div><div class="dt">Nov 2021 – Apr 2023</div><ul class="hl"><li>Analysed customer-journey data, NPS and competitor research</li><li>Business analyst for a customer-experience data mart</li><li>Power BI dashboards to track customer experience</li></ul></div>
     </div>
   </section>
 
@@ -70,23 +109,9 @@
 
 <div class="band" id="projects">
   <section class="wrap" style="padding:80px 28px 70px">
-    <h2>Project Showcase</h2>
+    <h2>More Projects</h2>
 
-    <!-- 1. Claim system -->
-    <div class="proj">
-      <div class="thumb" style="--c:#DA291C">
-        <img src="assets/claim/cover.jpg" alt="">
-        <div class="card"><h4>Generative AI Insurance Claim Processing System</h4><div class="k">Project Showcase · Live demo</div><div class="k2">Python · Streamlit · Gemini API · SQLite</div></div>
-      </div>
-      <div class="ptext">
-        <h3><a href="claim.html">Generative AI Insurance Claim Processing System</a></h3>
-        <div class="topics">Topics: Generative AI, Document Extraction, Workflow Automation</div>
-        <p style="font-size:13.5px;margin-bottom:10px">A working, deployed prototype: Gemini reads claim documents into a form, a rules engine with 11 checks approves simple claims at once, officers review the rest, and a dashboard tracks amounts, clients and automation rate.</p>
-        <a class="more" href="claim.html">View project →</a>
-        &nbsp;&nbsp;&nbsp;<a class="more" href="https://ai-claim-system-hientranvn.streamlit.app/" target="_blank" rel="noopener">Try the live demo →</a>
-        &nbsp;&nbsp;&nbsp;<a class="more" href="https://github.com/hientranvn/ai-claim-system" target="_blank" rel="noopener">View code →</a>
-      </div>
-    </div>
+    <h3 class="sub">SMU coursework</h3>
 
     <!-- 2. Financial health -->
     <div class="proj">
@@ -132,6 +157,8 @@
       </div>
     </div>
 
+    <h3 class="sub">From my work</h3>
+
     <!-- 5. Work case: APAC finance reporting -->
     <div class="proj">
       <div class="thumb" style="--c:#8a2b2b">
@@ -159,7 +186,7 @@
     <h2>About Me</h2>
     <div class="about">
       <div>
-        <p>I am a data and analytics professional with experience in banking, consumer finance and an international advertising group. I build data pipelines, dashboards and models that help business teams make decisions.</p>
+        <p>I am a data and analytics professional with experience in banking, consumer finance and finance reporting for the APAC finance team of an international advertising group. I build data pipelines, dashboards and models that help business teams make decisions.</p>
         <p>I am now studying for a Master of IT in Business (Data Science &amp; Analytics) at Singapore Management University, where I focus on machine learning and AI agents.</p>
         <p><b style="font-weight:500;color:var(--ink)">Beyond work:</b> I enjoy meeting new people and building small AI-powered apps, from idea to working prototype.</p>
       </div>
