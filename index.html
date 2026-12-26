@@ -3,205 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tran Thi Kim Hien · Data & Analytics</title>
-<meta name="description" content="Tran Thi Kim Hien – Data & Analytics professional and MITB (Data Science & Analytics) student at Singapore Management University.">
+<title>Tran Thi Kim Hien · Business Intelligence, Data & AI Automation</title>
+<meta name="description" content="Tran Thi Kim Hien turns raw data into business decisions and uses AI to automate the work in between. MITB (Data Science & Analytics) student at Singapore Management University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#home">Tran Thi Kim Hien</a>
+    <a class="brand" href="#top">Tran Thi Kim Hien</a>
     <ul>
-      <li><a href="#home">Home</a></li>
-      <li class="hide"><a href="#featured">Featured</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#work">Work</a></li>
+      <li class="hide"><a href="#experience">Experience</a></li>
       <li class="hide"><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap" id="home">
+<header class="wrap" id="top">
   <div class="hero">
-    <div class="photo">
-      <!-- Put her photo as assets/photo.jpg; the initials show until then -->
-      <img src="assets/photo.jpg" alt="Tran Thi Kim Hien" onerror="this.remove()">
-      <span class="ph">TTKH</span>
-    </div>
     <div>
-      <h1>I turn raw data into business decisions, and use AI to automate the work in between.</h1>
-      <div class="name">Tran Thi Kim Hien</div>
-      <p class="seeking">Experience in banking, consumer finance and corporate finance reporting · Master's at SMU · open to internships in Singapore in 2027</p>
-      <div class="cta">
-        <a class="btn" href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">Let's Connect!</a>
-        <a class="btn ghost" href="assets/Tran_Thi_Kim_Hien_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <p class="eyebrow who reveal">Business Intelligence · Data &amp; AI · Singapore</p>
+      <h1 class="reveal">I turn raw data into business <em>decisions</em>, and use AI to automate the work in between.</h1>
+      <p class="sub reveal">Experience in banking, consumer finance and corporate finance reporting. Now studying for a Master's in Data Science &amp; Analytics at SMU, and open to internships in Singapore in 2027.</p>
+      <div class="actions reveal">
+        <a class="btn" href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">Let's connect <span class="arr">→</span></a>
+        <a class="link" href="assets/Tran_Thi_Kim_Hien_CV.pdf" target="_blank" rel="noopener">Download CV</a>
       </div>
-      <p class="hero-feat">Latest: <a href="#featured">a Generative AI claim processing system I designed, built and deployed on my own →</a></p>
     </div>
+    <figure class="portrait reveal">
+      <img src="assets/photo.jpg" alt="Tran Thi Kim Hien">
+    </figure>
   </div>
+  <div class="focus reveal">
+    <div><b>Business Intelligence</b>Dashboards and models that managers actually use.</div>
+    <div><b>Data to decisions</b>From messy source systems to one clear answer.</div>
+    <div><b>AI automation</b>Generative AI that takes manual steps out of a workflow.</div>
+  </div>
+</header>
 
-
-</main>
-
-<section class="featured" id="featured">
+<div class="sec-band img">
+  <div class="bg" style="background-image:url('assets/claim/featured.jpg')"></div>
   <div class="wrap">
-    <div class="feat-label">Featured project</div>
-    <div class="feat">
-      <div>
-        <a class="feat-img" href="claim.html"><img src="assets/claim/featured.jpg" alt="Claims dashboard of the Generative AI claim processing system"></a>
-        <div class="feat-stats">
-          <div><b>Seconds</b>to decide a simple claim</div>
-          <div><b>AI</b>reads the documents and fills the form</div>
-          <div><b>Only exceptions</b>reach a claim officer</div>
-          <div><b>Live</b>open to try online</div>
-        </div>
+      <div class="sec-head reveal">
+      <p class="eyebrow"><span class="n">01</span>Featured work</p>
+      <h2>A claim system where AI reads the paperwork and people only handle the <em>exceptions</em>.</h2>
       </div>
-      <div class="feat-text">
-        <h2>Generative AI Insurance Claim Processing System</h2>
-        <p class="feat-lede">Simple claims approved in seconds; claim officers only see the cases that need judgement. A working health-insurance claim system, live online.</p>
-        <ul class="feat-list">
-          <li><b>Faster for customers:</b> they upload photos or PDFs, and Generative AI reads them and fills in the claim form.</li>
-          <li><b>Less manual work for the insurer:</b> clean claims are approved automatically; the rest reach an officer with the reasons and the documents side by side.</li>
-          <li><b>Clear view for managers:</b> a dashboard of claim amounts, top clients and hospitals, and how much is automated.</li>
-          <li><b>Built end to end on my own:</b> design, Python code, database and deployment.</li>
-        </ul>
-        <div class="feat-tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>SQLite</span><span>Pydantic</span></div>
-        <div class="cta">
-          <a class="btn red" href="https://ai-claim-system-hientranvn.streamlit.app/" target="_blank" rel="noopener">Try the live demo</a>
-          <a class="btn ghost" href="claim.html">Case study</a>
-          <a class="btn ghost" href="https://github.com/hientranvn/ai-claim-system" target="_blank" rel="noopener">View code</a>
+  </div>
+</div>
+<section class="sec has-band featured" id="work">
+  <div class="wrap">
+    <div class="feat">
+      <div class="reveal">
+        <a class="feat-media" href="claim.html"><img src="assets/claim/featured.jpg" alt="Claims dashboard of the Generative AI claim processing system"></a>
+        <p class="cap">Management dashboard: claim amounts over time, outcome split and 7-day trend.</p>
+        <a class="feat-media second" href="claim.html"><img src="assets/claim/step2_ai_read.jpg" alt="Customer view after the AI has read the documents"></a>
+        <p class="cap">Customer view: the AI has read the documents and the checklist shows what is still missing.</p>
+      </div>
+      <div class="feat-text reveal">
+        <h3>Generative AI Insurance Claim Processing System</h3>
+        <p class="lede">Simple claims approved in seconds; claim officers only see the cases that need judgement. Live online.</p>
+        <dl class="values">
+          <div><dt>Customers</dt><dd>Upload photos or PDFs; Generative AI reads them and fills in the claim form.</dd></div>
+          <div><dt>Insurer</dt><dd>Clean claims are approved automatically; the rest reach an officer with the reasons and documents side by side.</dd></div>
+          <div><dt>Managers</dt><dd>A dashboard of claim amounts, top clients and hospitals, and how much is automated.</dd></div>
+          <div><dt>My role</dt><dd>Built end to end on my own: design, Python code, database and deployment.</dd></div>
+        </dl>
+        <p class="stack">Python · Streamlit · Gemini API · SQLite · Pydantic</p>
+        <div class="actions">
+          <a class="btn" href="https://ai-claim-system-hientranvn.streamlit.app/" target="_blank" rel="noopener">Try the live demo <span class="arr">→</span></a>
+          <a class="link" href="claim.html">Case study</a>
+          <a class="link" href="https://github.com/hientranvn/ai-claim-system" target="_blank" rel="noopener">Code</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<main class="wrap">
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="grid">
-      <div class="item"><div class="mark"><img class="logo havas" src="assets/logos/havas.svg" alt="Havas logo"></div><b>Senior Analytics Engineer,</b><br>Havas, Vietnam<div class="d">APAC Finance Reporting</div><div class="dt">Jan 2025 – Aug 2026</div><ul class="hl"><li>Power BI and Tableau dashboards for the APAC Finance team: billing, receivables, payables, timesheets</li><li>Automated about 60% of the team's manual reporting</li><li>ETL pipelines in Azure Data Factory and a data warehouse in SQL Server and Snowflake</li></ul></div>
-      <div class="item"><div class="mark"><img class="logo tcb" src="assets/logos/techcombank.svg" alt="Techcombank logo"></div><b>Senior Business Intelligence Analyst,</b><br>Techcombank, Vietnam<div class="d">Business Finance</div><div class="dt">May 2023 – Oct 2024</div><ul class="hl"><li>Power BI dashboards for loan products, customer acquisition, FX trading and sales incentives</li><li>Turned dashboard insights into recommendations for business teams</li><li>Financial models for promotion campaigns; planning, forecasting and budgeting</li></ul></div>
-      <div class="item"><div class="mark"><img class="logo hc" src="assets/logos/homecredit.png" alt="Home Credit logo"></div><b>Customer Experience Analyst,</b><br>Home Credit Vietnam<div class="d">Consumer Finance</div><div class="dt">Nov 2021 – Apr 2023</div><ul class="hl"><li>Analysed customer-journey data, NPS and competitor research</li><li>Business analyst for a customer-experience data mart</li><li>Power BI dashboards to track customer experience</li></ul></div>
-    </div>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-    <div class="grid">
-      <div class="item"><div class="mark"><img class="logo" src="assets/logos/smu.svg" alt="Singapore Management University logo"></div><b>Master of IT in Business</b><br>(Data Science &amp; Analytics Track), SMU<div class="d">SMU ASEAN Postgraduate Scholarship</div><div class="dt">Aug 2026 – Dec 2027 (expected)</div></div>
-      <div class="item"><div class="mark"><img class="logo wide" src="assets/logos/hub.svg" alt="Ho Chi Minh University of Banking logo"></div><b>Bachelor of Economics,</b><br>Ho Chi Minh University of Banking</div>
-    </div>
-  </section>
-
-  <section id="certificates">
-    <h2>Certificates &amp; Programmes</h2>
-    <div class="grid">
-      <div class="item"><div class="mark"><div class="badge b-ms"><span class="t">PL-300</span><span class="s">MICROSOFT</span></div></div><b>Microsoft Certified:</b><br>Power BI Data Analyst Associate (2025)</div>
-      <div class="item"><div class="mark"><div class="badge b-ai"><span class="t">AI Lodge</span><span class="s">SMU BIA</span></div></div><b>Member, SMU BIA AI Lodge</b><br>Building AI agents with LLMs, tool calling and RAG</div>
-    </div>
-  </section>
-</main>
-
-<div class="band" id="projects">
-  <section class="wrap" style="padding:80px 28px 70px">
-    <h2>More Projects</h2>
-
-    <h3 class="sub">SMU coursework</h3>
-
-    <!-- 2. Financial health -->
-    <div class="proj">
-      <div class="thumb" style="--c:#cf9a4c">
-        <div class="tbg"></div>
-        <div class="flow"><div>Survey data · 9,094 firms</div><em>↓</em><div>4 models · stratified 5-fold CV</div><em>↓</em><div class="on">Logistic Regression selected</div><em>↓</em><div>85.4% holdout accuracy · AUC 0.945</div></div>
-        <div class="card"><h4>Predicting the Financial Health of Small Businesses</h4><div class="k">Project Showcase</div><div class="k2">KNIME · Classification · SMU, 2026</div></div>
+<div class="sec-band img">
+  <div class="bg" style="background-image:url('assets/claim/dashboard.jpg')"></div>
+  <div class="wrap">
+      <div class="sec-head reveal">
+      <p class="eyebrow"><span class="n">02</span>Experience</p>
+      <h2>Reporting and analytics for finance teams, from bank to regional group.</h2>
       </div>
-      <div class="ptext">
-        <h3><a href="fhi.html">Predicting the Financial Health of Small Businesses in Southern Africa</a></h3>
-        <div class="topics">Topics: Supervised Learning, Model Comparison, Class Imbalance</div>
-        <p style="font-size:13.5px;margin-bottom:10px">Compared four classification models on 9,094 small businesses; the selected Logistic Regression reached 85.4% holdout accuracy and found 1.46× more Low-health firms than random review.</p>
-        <a class="more" href="fhi.html">View project →</a>
-      </div>
-    </div>
-
-    <!-- 3. Motor insurance -->
-    <div class="proj">
-      <div class="thumb" style="--c:#1f3a5f">
-        <img src="assets/motor_cover.jpg" alt="">
-        <div class="card"><h4>Motor Insurance Customer Segmentation</h4><div class="k">Project Showcase</div><div class="k2">KNIME · R (poLCA) · SMU, 2026</div></div>
-      </div>
-      <div class="ptext">
-        <h3><a href="motor_seg.html">Segmenting Motor Insurance Policyholders by Claim Behaviour</a></h3>
-        <div class="topics">Topics: Unsupervised Learning, Clustering, Pricing Analytics</div>
-        <p style="font-size:13.5px;margin-bottom:10px">Segmented 85,652 policyholders with K-Means, Latent Class Analysis and two-stage clustering; 15% of policies drove 92% of claim cost, and each segment got a pricing action.</p>
-        <a class="more" href="motor_seg.html">View project →</a>
-      </div>
-    </div>
-
-    <!-- 4. Motor EDA (Assignment 1) -->
-    <div class="proj">
-      <div class="thumb" style="--c:#8a2b2b">
-        <div class="tbg"></div>
-        <div class="flow"><div>168,083 policies · FY2024</div><em>↓</em><div>Loss-ratio risk tiers</div><em>↓</em><div>EDA: driver, region, vehicle</div><em>↓</em><div class="on">5 hypothesis tests · p &lt; 0.001</div></div>
-        <div class="card"><h4>Motor Insurance Portfolio Risk Analysis</h4><div class="k">Project Showcase</div><div class="k2">KNIME · Hypothesis testing · SMU, 2026</div></div>
-      </div>
-      <div class="ptext">
-        <h3><a href="motor_eda.html">Motor Insurance Portfolio Risk Analysis</a></h3>
-        <div class="topics">Topics: Exploratory Data Analysis, Hypothesis Testing, Insurance Pricing</div>
-        <p style="font-size:13.5px;margin-bottom:10px">Analysed 168,083 policies to find which drivers, regions and vehicles cause losses, and confirmed each pattern with chi-square, Welch's t-test and ANOVA.</p>
-        <a class="more" href="motor_eda.html">View project →</a>
-      </div>
-    </div>
-
-    <h3 class="sub">From my work</h3>
-
-    <!-- 5. Work case: APAC finance reporting -->
-    <div class="proj">
-      <div class="thumb" style="--c:#8a2b2b">
-        <div class="tbg"></div>
-        <div class="card"><h4>APAC Finance Reporting &amp; Automation</h4><div class="k">Work Case Study</div><div class="k2">Power BI · Azure Data Factory · Snowflake</div></div>
-        <div class="flow"><div>Source systems &amp; Amazon S3</div><em>↓</em><div>ETL pipelines (ADF)</div><em>↓</em><div>Data warehouse</div><em>↓</em><div class="on">Power BI dashboards</div></div>
-      </div>
-      <div class="ptext">
-        <h3><a href="#p-havas" onclick="document.getElementById('d-havas').open=true">APAC Finance Reporting &amp; Automation</a></h3>
-        <div class="topics">Topics: Data Engineering, Business Intelligence, Automation</div>
-        <details id="d-havas"><summary>Read more</summary>
-          <ul id="p-havas">
-            <li>Built ETL pipelines in Azure Data Factory that load data daily from Amazon S3 and other source systems across APAC.</li>
-            <li>Designed a Kimball data warehouse in SQL Server and Snowflake for billing, receivables, payables and timesheet data.</li>
-            <li>Delivered Power BI and Tableau dashboards for Finance users, automating about 60% of the team's manual reporting work.</li>
-          </ul>
-        </details>
-      </div>
-    </div>
-  </section>
+  </div>
 </div>
+<section class="sec has-band" id="experience">
+  <div class="wrap">
+    <div class="xp">
+      <div class="xp-row reveal">
+        <div><img class="logo" src="assets/logos/havas.svg" alt="Havas"><div class="when">Jan 2025 – Aug 2026</div></div>
+        <div><h3>Senior Analytics Engineer</h3><div class="org">Havas, Vietnam</div><div class="team">APAC Finance Reporting</div></div>
+        <ul>
+          <li>Power BI and Tableau dashboards for the APAC Finance team: billing, receivables, payables, timesheets.</li>
+          <li>Automated about 60% of the team's manual reporting.</li>
+          <li>ETL pipelines in Azure Data Factory and a data warehouse in SQL Server and Snowflake.</li>
+        </ul>
+      </div>
+      <div class="xp-row reveal">
+        <div><img class="logo" src="assets/logos/techcombank.svg" alt="Techcombank"><div class="when">May 2023 – Oct 2024</div></div>
+        <div><h3>Senior Business Intelligence Analyst</h3><div class="org">Techcombank, Vietnam</div><div class="team">Business Finance</div></div>
+        <ul>
+          <li>Power BI dashboards for loan products, customer acquisition, FX trading and sales incentives.</li>
+          <li>Turned dashboard insights into recommendations for business teams.</li>
+          <li>Financial models for promotion campaigns; planning, forecasting and budgeting.</li>
+        </ul>
+      </div>
+      <div class="xp-row reveal">
+        <div><img class="logo" src="assets/logos/homecredit.png" alt="Home Credit"><div class="when">Nov 2021 – Apr 2023</div></div>
+        <div><h3>Customer Experience Analyst</h3><div class="org">Home Credit Vietnam</div><div class="team">Consumer Finance</div></div>
+        <ul>
+          <li>Analysed customer-journey data, NPS and competitor research.</li>
+          <li>Business analyst for a customer-experience data mart.</li>
+          <li>Power BI dashboards to track customer experience.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<main class="wrap">
-  <section id="about">
-    <h2>About Me</h2>
+<div class="sec-band img">
+  <div class="bg" style="background-image:url('assets/fhi/fig2.png')"></div>
+  <div class="wrap">
+      <div class="sec-head reveal">
+      <p class="eyebrow"><span class="n">03</span>Education</p>
+      <h2>Learning the data science behind the dashboards.</h2>
+      </div>
+  </div>
+</div>
+<section class="sec has-band" id="education">
+  <div class="wrap">
+    <div class="two">
+      <div class="reveal">
+        <h3 class="col-h">Degrees</h3>
+        <div class="entry"><div class="mk"><img src="assets/logos/smu.svg" alt="SMU"></div>
+          <div><h4>Master of IT in Business</h4><p>Data Science &amp; Analytics Track, Singapore Management University · SMU ASEAN Postgraduate Scholarship</p><div class="when">Aug 2026 – Dec 2027 (expected)</div></div></div>
+        <div class="entry"><div class="mk"><img src="assets/logos/hub.svg" alt="Ho Chi Minh University of Banking"></div>
+          <div><h4>Bachelor of Economics</h4><p>Ho Chi Minh University of Banking</p></div></div>
+      </div>
+      <div class="reveal">
+        <h3 class="col-h">Certificates &amp; programmes</h3>
+        <div class="entry"><div class="mk"><span class="badge">PL-300</span></div>
+          <div><h4>Microsoft Certified: Power BI Data Analyst Associate</h4><div class="when">2025</div></div></div>
+        <div class="entry"><div class="mk"><span class="badge">AI<br>Lodge</span></div>
+          <div><h4>Member, SMU BIA AI Lodge</h4><p>Building AI agents with LLMs, tool calling and RAG.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-band img">
+  <div class="bg" style="background-image:url('assets/motor_cover.jpg')"></div>
+  <div class="wrap">
+      <div class="sec-head reveal">
+      <p class="eyebrow"><span class="n">04</span>More projects</p>
+      <h2>Models, segments and pipelines, each tied to a business question.</h2>
+      </div>
+  </div>
+</div>
+<section class="sec has-band" id="projects">
+  <div class="wrap">
+    <div class="plist">
+      <p class="group-label">SMU coursework</p>
+
+      <div class="p-row reveal">
+        <a class="thumb" href="fhi.html" aria-label="Predicting the Financial Health of Small Businesses">
+          <div class="tbg"></div>
+          <div class="flow"><div>Survey data · 9,094 firms</div><em>↓</em><div>4 models · stratified 5-fold CV</div><em>↓</em><div class="on">Logistic Regression selected</div><em>↓</em><div>85.4% holdout accuracy · AUC 0.945</div></div>
+          <div class="card"><h4>Predicting the Financial Health of Small Businesses</h4><div class="k">Coursework</div><div class="k2">KNIME · Classification · SMU, 2026</div></div>
+        </a>
+        <div>
+          <h3><a href="fhi.html">Predicting the Financial Health of Small Businesses in Southern Africa</a></h3>
+          <div class="topics">Supervised learning · Model comparison · Class imbalance</div>
+          <p>Compared four classification models on 9,094 small businesses; the selected Logistic Regression reached 85.4% holdout accuracy and found 1.46× more Low-health firms than random review.</p>
+          <a class="link" href="fhi.html">View project</a>
+        </div>
+      </div>
+
+      <div class="p-row reveal">
+        <a class="thumb" href="motor_seg.html" aria-label="Motor Insurance Customer Segmentation">
+          <img src="assets/motor_cover.jpg" alt="">
+          <div class="card"><h4>Motor Insurance Customer Segmentation</h4><div class="k">Coursework</div><div class="k2">KNIME · R (poLCA) · SMU, 2026</div></div>
+        </a>
+        <div>
+          <h3><a href="motor_seg.html">Segmenting Motor Insurance Policyholders by Claim Behaviour</a></h3>
+          <div class="topics">Unsupervised learning · Clustering · Pricing analytics</div>
+          <p>Segmented 85,652 policyholders with K-Means, Latent Class Analysis and two-stage clustering; 15% of policies drove 92% of claim cost, and each segment got a pricing action.</p>
+          <a class="link" href="motor_seg.html">View project</a>
+        </div>
+      </div>
+
+      <div class="p-row reveal">
+        <a class="thumb" href="motor_eda.html" aria-label="Motor Insurance Portfolio Risk Analysis">
+          <div class="tbg"></div>
+          <div class="flow"><div>168,083 policies · FY2024</div><em>↓</em><div>Loss-ratio risk tiers</div><em>↓</em><div>EDA: driver, region, vehicle</div><em>↓</em><div class="on">5 hypothesis tests · p &lt; 0.001</div></div>
+          <div class="card"><h4>Motor Insurance Portfolio Risk Analysis</h4><div class="k">Coursework</div><div class="k2">KNIME · Hypothesis testing · SMU, 2026</div></div>
+        </a>
+        <div>
+          <h3><a href="motor_eda.html">Motor Insurance Portfolio Risk Analysis</a></h3>
+          <div class="topics">Exploratory data analysis · Hypothesis testing · Insurance pricing</div>
+          <p>Analysed 168,083 policies to find which drivers, regions and vehicles cause losses, and confirmed each pattern with chi-square, Welch's t-test and ANOVA.</p>
+          <a class="link" href="motor_eda.html">View project</a>
+        </div>
+      </div>
+
+      <p class="group-label">From my work</p>
+
+      <div class="p-row reveal">
+        <div class="thumb">
+          <div class="tbg"></div>
+          <div class="card"><h4>APAC Finance Reporting &amp; Automation</h4><div class="k">Work case study</div><div class="k2">Power BI · Azure Data Factory · Snowflake</div></div>
+          <div class="flow"><div>Source systems &amp; Amazon S3</div><em>↓</em><div>ETL pipelines (ADF)</div><em>↓</em><div>Data warehouse</div><em>↓</em><div class="on">Power BI dashboards</div></div>
+        </div>
+        <div>
+          <h3>APAC Finance Reporting &amp; Automation</h3>
+          <div class="topics">Data engineering · Business intelligence · Automation</div>
+          <details id="d-havas"><summary class="link">Read more</summary>
+            <ul>
+              <li>Built ETL pipelines in Azure Data Factory that load data daily from Amazon S3 and other source systems across APAC.</li>
+              <li>Designed a Kimball data warehouse in SQL Server and Snowflake for billing, receivables, payables and timesheet data.</li>
+              <li>Delivered Power BI and Tableau dashboards for Finance users, automating about 60% of the team's manual reporting work.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-band img">
+  <div class="bg" style="background-image:url('assets/motor_seg/heatmap.jpg')"></div>
+  <div class="wrap">
+      <div class="sec-head reveal">
+      <p class="eyebrow"><span class="n">05</span>About</p>
+      <h2>Curious about the numbers, and about the people who use them.</h2>
+      </div>
+  </div>
+</div>
+<section class="sec has-band" id="about">
+  <div class="wrap">
     <div class="about">
-      <div>
+      <div class="reveal">
         <p>I am a data and analytics professional with experience in banking, consumer finance and finance reporting for the APAC finance team of an international advertising group. I build data pipelines, dashboards and models that help business teams make decisions.</p>
         <p>I am now studying for a Master of IT in Business (Data Science &amp; Analytics) at Singapore Management University, where I focus on machine learning and AI agents.</p>
-        <p><b style="font-weight:500;color:var(--ink)">Beyond work:</b> I enjoy meeting new people and building small AI-powered apps, from idea to working prototype.</p>
+        <p><b>Beyond work:</b> I enjoy meeting new people and building small AI-powered apps, from idea to working prototype.</p>
       </div>
-      <div class="skills">
-        <h4>Analytics &amp; BI</h4><span>Power BI (DAX, Power Query)</span><span>Tableau</span><span>Excel</span><span>Power Automate</span>
-        <h4>Data &amp; Programming</h4><span>SQL</span><span>Python (Pandas, PySpark)</span><span>Azure Data Factory</span><span>Snowflake</span><span>SQL Server</span>
-        <h4>Machine Learning &amp; AI</h4><span>KNIME</span><span>Classification</span><span>Clustering</span><span>Streamlit</span><span>Gemini API</span>
-      </div>
+      <dl class="skills reveal">
+        <div><dt>Analytics &amp; BI</dt><dd>Power BI (DAX, Power Query), Tableau, Excel, Power Automate</dd></div>
+        <div><dt>Data</dt><dd>SQL, Python (Pandas, PySpark), Azure Data Factory, Snowflake, SQL Server</dd></div>
+        <div><dt>ML &amp; AI</dt><dd>KNIME, classification, clustering, Streamlit, Gemini API</dd></div>
+      </dl>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
+    <h2>Let's <em>talk</em>.</h2>
     <div class="row">
       <a href="mailto:hien.au.22@gmail.com">hien.au.22@gmail.com</a>
       <a href="https://www.linkedin.com/in/hienttk" target="_blank" rel="noopener">linkedin.com/in/hienttk</a>
@@ -211,5 +275,19 @@
 </section>
 <footer><div class="wrap">© 2026 Tran Thi Kim Hien</div></footer>
 
+<script>
+  // fade sections in as they scroll into view; hairline under the nav once the page scrolls
+  (function () {
+    var nav = document.querySelector('nav');
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 </body>
 </html>
