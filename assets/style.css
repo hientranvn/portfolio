@@ -233,3 +233,10 @@ nav li.hide{}
 .sec-band.tint{background:#f1ece6}
 .sec-band.tint + .sec.featured{background:var(--paper)}
 @media (max-width:980px){ .sec-band{padding:56px 0 50px} .sec.has-band{padding-top:44px} }
+
+/* hero without portrait (Dec 2026: photo removed until she has a better one) */
+.hero.no-photo{grid-template-columns:1fr;padding:104px 0 80px}
+.hero.no-photo h1{font-size:64px;max-width:980px}
+.hero.no-photo .sub{max-width:640px;font-size:17px}
+@media (max-width:980px){ .hero.no-photo{padding:64px 0 56px} .hero.no-photo h1{font-size:44px} }
+@media (max-width:560px){ .hero.no-photo h1{font-size:36px} }
